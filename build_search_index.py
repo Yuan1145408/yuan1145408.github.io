@@ -24,6 +24,7 @@ OUT = os.path.join(ROOT, "search-index.json")
 # 页面文件名 -> (分类标签, 归属大类)
 PAGE_RULES = [
     ("tutorial-", "教程", "tutorial"),
+    ("cpp-book", "教程", "tutorial"),
     ("index", "首页", "page"),
     ("downloads", "下载", "page"),
     ("games", "游戏", "page"),
@@ -185,6 +186,8 @@ SKIP_HEAD = {
 
 def build_sections(name, src, page_title, label, kind):
     """把 h2/h3 拆成独立条目：标题 + 该小节正文摘要，url 带锚点。"""
+    if name == "cpp-book.html":
+        return []  # 单页书有 300+ 小节，只索引整页，避免淹没站内其它结果
     heads = list(SEC_RE.finditer(src))
     out = []
     for i, m in enumerate(heads):
