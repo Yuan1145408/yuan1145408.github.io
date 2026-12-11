@@ -1,0 +1,12 @@
+# 本地临时与构建产物
+_cpp_extract/
+_check_tut.js
+_verify.js
+_browsersim.js
+*.exe
+*.o
+*.obj
+build/
+niao-host.log
+niao-host-26.log
+niao-host.settings.json

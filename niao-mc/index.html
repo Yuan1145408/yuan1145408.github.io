@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>niao.JS 启动器</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="top"><h1>niao.JS 启动器</h1><span id="tag" class="tag">未加载</span></header>
+<main class="wrap">
+  <section class="panel">
+    <h2>版本选择</h2>
+    <div class="row">
+      <button class="btn" data-mode="web">Web 版（网页客户端）</button>
+      <button class="btn" data-mode="local">Local 版（本机实例）</button>
+      <button class="btn" data-mode="offline">Offline 版（离线校验）</button>
+    </div>
+    <p class="hint">当前：<b id="curMode">未选择</b></p>
+  </section>
+
+  <section class="panel">
+    <h2>启动参数</h2>
+    <label>实例目录名 <input id="instance" value="26" /></label>
+    <label>游戏版本 <input id="mcver" value="1.8.8" /></label>
+    <label>内存 MB <input id="mem" type="number" value="2048" /></label>
+    <label>本地服务地址 <input id="hostUrl" value="http://127.0.0.1:8791" /></label>
+    <div class="row">
+      <button class="btn primary" id="go">开始启动</button>
+      <button class="btn" id="probe">探测环境</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>运行日志</h2>
+    <pre id="log" class="log"></pre>
+  </section>
+</main>
+
+<script src="niao.js"></script>
+<script src="versions/niao-web.js"></script>
+<script src="versions/niao-local.js"></script>
+<script src="versions/niao-offline.js"></script>
+<script>
+(function () {
+  var logEl = document.getElementById('log');
+  var curMode = document.getElementById('curMode');
+  var tag = document.getElementById('tag');
+
+  function log(msg) {
+    var t = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    logEl.textContent += '[' + t + '] ' + msg + '\n';
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  Niao.init({ onLog: log });
+  log('niao.JS ' + Niao.version + ' 已加载');
+
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      Niao.useMode(this.dataset.mode);
+      curMode.textContent = this.dataset.mode;
+      tag.textContent = this.dataset.mode;
+      log('切换版本：' + this.dataset.mode);
+    });
+  });
+
+  document.getElementById('probe').addEventListener('click', function () {
+    Niao.probe().then(function (r) { log('探测结果：' + JSON.stringify(r)); });
+  });
+
+  document.getElementById('go').addEventListener('click', function () {
+    Niao.configure({
+      instance: document.getElementById('instance').value,
+      mcVersion: document.getElementById('mcver').value,
+      memoryMB: parseInt(document.getElementById('mem').value, 10) || 2048,
+      hostUrl: document.getElementById('hostUrl').value
+    });
+    Niao.launch().then(function (r) {
+      log('结果：' + JSON.stringify(r));
+    });
+  });
+})();
+</script>
+</body>
+</html>

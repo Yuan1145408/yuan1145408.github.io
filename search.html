@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>聚合搜索 - 鸟国网站</title>
+  <meta name="description" content="鸟国聚合搜索：站内索引 + 全网 15 个公开数据源并发检索，统一去重并按相关性排序，结果直接展示在站内。" />
+  <link rel="stylesheet" href="search.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <!-- 背景层：网格 + 极光 + 噪点 -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-aurora bg-aurora--a"></div>
+    <div class="bg-aurora bg-aurora--b"></div>
+    <div class="bg-aurora bg-aurora--c"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title"><a href="index.html">鸟国网站</a></h1>
+      <nav class="site-nav">
+        <a href="#" id="navBack">返回</a>
+        <a href="index.html">首页</a>
+        <a href="search.html" class="active">聚合搜索</a>
+        <a href="download.html">下载中心</a>
+        <a href="settings.html">设置</a>
+        <a href="features.html">功能分类</a>
+        <a href="downloads.html">软件下载</a>
+        <a href="tutorials.html">教程专区</a>
+        <a href="vm.html">虚拟机专区</a>
+        <a href="os.html">系统镜像专区</a>
+        <a href="games.html">游戏专区</a>
+        <a href="webgames.html">网页游戏</a>
+          <a href="github-games.html">开源游戏库</a>
+        <a href="official.html">官方跳转</a>
+        <a href="tasks.html">任务</a>
+        <a href="user.html">用户</a>
+        <a href="user.html" id="navLogin">登录</a>
+        <a href="android.html">安卓专区</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- 顶部搜索区 -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__eyebrow">
+        <span class="chip chip--glow">多线程并发</span>
+        <span class="hero__eyebrow-text" id="indexStats">索引准备中…</span>
+      </div>
+      <h1 class="hero__title" id="heroTitle">
+        一次输入，<span class="grad-text">全域命中</span>
+      </h1>
+      <p class="hero__sub">站内索引 + 全网公开数据源聚合：百科、代码托管、问答社区、学术库与 Minecraft 专题，统一去重并按相关性排序，结果直接展示在站内。</p>
+
+      <form class="searchbar" id="searchForm" autocomplete="off" role="search">
+        <span class="searchbar__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <label class="sr-only" for="q">搜索关键词</label>
+        <input class="searchbar__input" id="q" name="q" type="search" placeholder="搜索全网内容：软件、教程、文档、论文、模组…  / 或 Ctrl+K 聚焦"
+               role="combobox" aria-expanded="false" aria-controls="suggestPanel" aria-autocomplete="list" aria-label="搜索关键词" />
+        <div class="suggest-panel" id="suggestPanel" role="listbox" aria-label="搜索建议" hidden></div>
+        <div class="searchbar__divider" aria-hidden="true"></div>
+        <div class="select-wrap">
+          <span class="select-wrap__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M7 12h10M10 17.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <label class="sr-only" for="category">分类</label>
+          <select class="select" id="category" name="category">
+            <option value="all">全部分类</option>
+            <option value="software">软件</option>
+            <option value="tutorial">教程</option>
+            <option value="game">游戏</option>
+            <option value="os">系统镜像</option>
+            <option value="vm">虚拟机</option>
+            <option value="android">安卓应用</option>
+            <option value="page">站内页面</option>
+          </select>
+          <span class="select-wrap__caret" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <button class="btn-search" id="searchBtn" type="submit">
+          <span class="btn-search__label">搜索</span>
+          <span class="btn-search__glow" aria-hidden="true"></span>
+          <svg class="btn-search__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <div class="scopebar">
+        <div class="scope-track" id="scopeBar" role="tablist" aria-label="搜索范围" data-value="all">
+          <span class="scope-glider" id="scopeGlider" aria-hidden="true"></span>
+          <button class="scope-btn is-on" type="button" role="tab" aria-selected="true" data-scope="all" tabindex="0">全部</button>
+          <button class="scope-btn" type="button" role="tab" aria-selected="false" data-scope="site" tabindex="-1">站内</button>
+          <button class="scope-btn" type="button" role="tab" aria-selected="false" data-scope="web" tabindex="-1">全网</button>
+        </div>
+        <span class="scopebar__hint" id="scopeHint">站内索引 + 全网公开数据源，统一去重排序</span>
+      </div>
+
+      <div class="suggest" id="hotKeywords">
+        <span class="suggest__label">热门：</span>
+        <button class="chip chip--soft" type="button" data-kw="python">python</button>
+        <button class="chip chip--soft" type="button" data-kw="虚拟机">虚拟机</button>
+        <button class="chip chip--soft" type="button" data-kw="linux 镜像">linux 镜像</button>
+        <button class="chip chip--soft" type="button" data-kw="编辑器">编辑器</button>
+        <button class="chip chip--soft" type="button" data-kw="我的世界">我的世界</button>
+        <button class="chip chip--soft" type="button" data-kw="sodium 模组">sodium 模组</button>
+        <button class="chip chip--soft" type="button" data-kw="react">react</button>
+      </div>
+      <div class="suggest suggest--recent" id="recentWrap" hidden>
+        <span class="suggest__label">最近：</span>
+        <span class="recent-list" id="recentList"></span>
+        <button class="suggest__clear" id="clearRecent" type="button">清空</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- 左侧核心特性 -->
+      <aside class="side">
+        <div class="card card--glass side__card">
+          <div class="side__head">
+            <h2 class="side__title" id="sec-1">核心特性</h2>
+            <span class="side__badge">v3.0</span>
+          </div>
+          <ul class="features">
+            <li class="feature">
+              <span class="feature__icon feature__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M13 3 5 13.4h5.2L9.6 21 19 10.2h-5.4L13 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </span>
+              <div class="feature__body">
+                <p class="feature__name">多线程极速</p>
+                <p class="feature__desc">并发请求全部数据源，取最快响应</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature__icon feature__icon--violet">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="6" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="6" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><path d="m6.4 7.2 3.9 3.3m7.3-3.3-3.9 3.3M6.4 16.8l3.9-3.3m7.3 3.3-3.9-3.3" stroke="currentColor" stroke-width="1.4"/></svg>
+              </span>
+              <div class="feature__body">
+                <p class="feature__name">多源覆盖</p>
+                <p class="feature__desc">搜索引擎、镜像站、代码托管一站聚合</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature__icon feature__icon--cyan">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.4 4.6 7v6.1c0 4 3.1 6.6 7.4 7.9 4.3-1.3 7.4-3.9 7.4-7.9V7L12 3.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12.2 2.2 2.2L15.4 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div class="feature__body">
+                <p class="feature__name">独立不依赖</p>
+                <p class="feature__desc">纯静态运行，不依赖任何后端存活</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature__icon feature__icon--pink">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg>
+              </span>
+              <div class="feature__body">
+                <p class="feature__name">精准匹配</p>
+                <p class="feature__desc">站内索引优先，关键词直达资源</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature__icon feature__icon--green">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5 9 17l10.5-10.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div class="feature__body">
+                <p class="feature__name">纯净无广告</p>
+                <p class="feature__desc">零广告位、零跳转中间页、零追踪脚本</p>
+              </div>
+            </li>
+            <li class="feature">
+              <span class="feature__icon feature__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h10.5a3.5 3.5 0 0 1 0 7H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m7 11.5-3.2 3 3.2 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16.5H9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <div class="feature__body">
+                <p class="feature__name">代理支持</p>
+                <p class="feature__desc">按地区自动切换可用入口，弱网可降级</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card card--glass side__metric">
+          <div class="metric">
+            <span class="metric__value" id="metricSources">—</span>
+            <span class="metric__label">数据源</span>
+          </div>
+          <div class="metric__sep" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric__value">0</span>
+            <span class="metric__label">广告位</span>
+          </div>
+          <div class="metric__sep" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric__value" id="metricLatency">—</span>
+            <span class="metric__label">平均耗时</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <section class="stage" id="stage" aria-live="polite">
+        <!-- 搜索前：树状发散动画 -->
+        <div class="card card--glass stage__panel" id="treePanel">
+          <div class="stage__head">
+            <h2 class="stage__title" id="sec-2">检索拓扑</h2>
+            <span class="stage__hint" id="treeHint">等待输入关键词 · 节点已就绪</span>
+          </div>
+          <div class="tree" id="tree" aria-hidden="true"></div>
+          <div class="tree__legend">
+            <span><i class="dot dot--root"></i>当前查询</span>
+            <span><i class="dot dot--q"></i>待检索数据源</span>
+            <span><i class="dot dot--hit"></i>命中结果</span>
+          </div>
+        </div>
+
+        <!-- 搜索中：进度条 -->
+        <div class="card card--glass scanning" id="scanning" hidden>
+          <div class="scanning__row">
+            <span class="scanning__spinner" aria-hidden="true"></span>
+            <span class="scanning__text" id="scanningText">正在检索站内索引…</span>
+            <span class="scanning__count" id="scanningCount">0%</span>
+          </div>
+          <div class="scanning__bar"><span id="scanningFill"></span></div>
+        </div>
+
+        <!-- 搜索结果 -->
+        <div class="results" id="results" hidden>
+          <div class="results__head">
+            <h2 class="results__title" id="sec-3">
+              搜索结果 <span class="results__count" id="resultCount">0</span>
+            </h2>
+            <div class="results__meta" id="resultMeta"></div>
+          </div>
+
+          <div class="sources" id="sourceChips" role="group" aria-label="按来源筛选" hidden></div>
+
+          <div class="filters" id="filterChips" role="tablist" aria-label="按分类筛选"></div>
+
+          <div class="results__list" id="resultList" role="list"></div>
+
+          <div class="results__more" id="loadMoreWrap" hidden>
+            <button class="act act--more" id="loadMoreBtn" type="button">加载更多结果</button>
+          </div>
+
+          <div class="results__empty" id="resultEmpty" hidden>
+            <div class="empty__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8.6 11h4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <p class="empty__title">没有找到匹配的站内资源</p>
+            <p class="empty__desc" id="emptyDesc">换个关键词，或减少关键词数量再试一次。</p>
+            <div class="empty__chips" id="emptyChips"></div>
+          </div>
+
+          <!-- 继续搜索：把同一关键词交给通用搜索引擎 -->
+          <div class="external" id="externalWrap" hidden>
+            <div class="external__head">
+              <span class="external__title">继续搜索</span>
+              <span class="external__hint">把同一关键词交给通用搜索引擎（新标签页打开）</span>
+            </div>
+            <div class="external__list" id="externalList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 右下角快捷进入 -->
+  <div class="dock" id="dock">
+    <div class="dock__panel" id="dockPanel" hidden>
+      <p class="dock__title">快捷进入</p>
+      <div class="dock__grid">
+        <a class="dock__link" href="tutorials.html"><span>教程专区</span><em>docs</em></a>
+        <a class="dock__link" href="downloads.html"><span>软件下载</span><em>apps</em></a>
+        <a class="dock__link" href="games.html"><span>游戏专区</span><em>games</em></a>
+        <a class="dock__link" href="vm.html"><span>虚拟机</span><em>vm</em></a>
+        <a class="dock__link" href="os.html"><span>系统镜像</span><em>iso</em></a>
+        <a class="dock__link" href="android.html"><span>安卓专区</span><em>apk</em></a>
+      </div>
+    </div>
+    <button class="dock__fab" id="dockBtn" type="button" aria-expanded="false" aria-controls="dockPanel">
+      <span class="dock__ring" aria-hidden="true"></span>
+      <span class="dock__ring dock__ring--2" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h9m0 0-3.6-3.6M13 12l-3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 5.5h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="dock__label">快捷进入</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <div class="foot__inner">
+      <span>© 2025 鸟国网站 · 聚合搜索</span>
+      <span class="foot__sep" aria-hidden="true"></span>
+      <span>纯静态 · 无追踪 · 结果卡片跳转至对应站点</span>
+    </div>
+  </footer>
+
+  <script src="app-settings.js"></script>
+  <script src="search-sources.js"></script>
+  <script src="search-web.js"></script>
+  <script src="search.js"></script>
+    <script src="nav-glider.js"></script>
+  </body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>C++ 入门与语法概览</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>main{max-width:920px;margin:20px auto;padding:0 16px;}pre{background:#111;color:#eee;padding:12px;overflow:auto} .hero-img{max-width:100%;height:auto;border-radius:8px;margin:16px 0} .icons{display:flex;gap:12px;margin:8px 0} .icons img{width:48px;height:48px}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title"><a href="index.html">鸟国网站</a></h1>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="search.html">聚合搜索</a>
+        <a href="download.html">下载中心</a>
+        <a href="settings.html">设置</a>
+        <a href="features.html">功能分类</a>
+        <a href="downloads.html">软件下载</a>
+        <a href="tutorials.html" class="active">教程专区</a>
+        <a href="vm.html">虚拟机专区</a>
+        <a href="os.html">系统镜像专区</a>
+        <a href="games.html">游戏专区</a>
+        <a href="webgames.html">网页游戏</a>
+          <a href="github-games.html">开源游戏库</a>
+        <a href="official.html">官方跳转</a>
+        <a href="tasks.html" id="navTasks">任务</a>
+        <a href="user.html" id="navUser">用户</a>
+        <a href="#" id="navLogin">登录</a>
+        <a href="android.html">安卓专区</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>C++ 入门与语法概览</h1>
+    <p>快速掌握现代 C++（含 C++11+）的基础、STL、编译与调试。本页所有代码均为完整可编译实现，最后一章把 <code>niao.JS</code> 的启动逻辑用 C++ 重写一遍，可与你项目里的 <code>niao-mc/</code> 对照。</p>
+    <img class="hero-img" src="hero-dev.svg" alt="开发与学习插图" />
+    <div class="icons">
+      <img src="icon-beginner.svg" alt="新手" />
+      <img src="icon-project.svg" alt="项目" />
+      <img src="icon-debug.svg" alt="调试" />
+    </div>
+
+    <h2 id="sec-0">目录</h2>
+    <ol>
+      <li><a href="#sec-1">环境准备与第一个程序</a></li>
+      <li><a href="#sec-2">基础语法</a></li>
+      <li><a href="#sec-3">函数、引用与指针</a></li>
+      <li><a href="#sec-4">类、构造析构与 RAII</a></li>
+      <li><a href="#sec-5">STL 容器与算法</a></li>
+      <li><a href="#sec-6">现代特性（C++11 起）</a></li>
+      <li><a href="#sec-7">异常与错误处理</a></li>
+      <li><a href="#sec-8">文件与字符串处理</a></li>
+      <li><a href="#sec-9">并发基础</a></li>
+      <li><a href="#sec-10">项目实战：niao.JS 启动逻辑的 C++ 实现</a></li>
+      <li><a href="#sec-11">CMake 构建</a></li>
+      <li><a href="#sec-12">调试与常见坑</a></li>
+      <li><a href="#sec-13">练习题与答案</a></li>
+      <li><a href="#sec-14">参考资源</a></li>
+    </ol>
+
+    <h2 id="sec-1">第一步：环境准备与第一个程序</h2>
+    <p>编译器选择：Windows 用 MinGW-w64 或 MSVC；Linux 用 <code>build-essential</code>；macOS 用 Xcode Command Line Tools。装完在终端验证：</p>
+    <pre><code>g++ --version
+clang++ --version
+cl /?</code></pre>
+
+    <p>Hello World，保存为 <code>main.cpp</code>：</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string name = "World";
+    std::cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+
+    <p>编译运行：</p>
+    <pre><code># g++ / clang++
+g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o app
+./app
+
+# MSVC
+cl /EHsc /std:c++17 main.cpp
+app.exe</code></pre>
+
+    <p>预期输出：<code>Hello, World!</code></p>
+    <p><b>参数含义</b>：<code>-std=c++17</code> 指定语言标准；<code>-O2</code> 开优化；<code>-Wall -Wextra</code> 打开警告，新手务必保留，很多未定义行为能在编译期被抓出来。</p>
+
+    <h2 id="sec-2">第二步：基础语法</h2>
+    <h3>变量与类型</h3>
+    <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int a = 42;
+    double d = 3.14;
+    char c = 'A';
+    bool flag = true;
+
+    auto x = 100;          // 推导为 int
+    auto y = 2.5;          // 推导为 double
+
+    std::cout &lt;&lt; a &lt;&lt; " " &lt;&lt; d &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; flag &lt;&lt; "\n";
+    std::cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+    <h3>控制流</h3>
+    <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 5; ++i) {
+        if (i % 2 == 0) {
+            std::cout &lt;&lt; i &lt;&lt; " 是偶数\n";
+        } else {
+            std::cout &lt;&lt; i &lt;&lt; " 是奇数\n";
+        }
+    }
+
+    int n = 3;
+    while (n &gt; 0) {
+        std::cout &lt;&lt; "倒计时 " &lt;&lt; n &lt;&lt; "\n";
+        --n;
+    }
+    return 0;
+}</code></pre>
+
+    <p>预期输出：前五行交替奇数偶数，随后三行倒计时。</p>
+
+    <h3>数组与字符串</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+int main() {
+    int arr[3] = { 10, 20, 30 };
+    for (int i = 0; i &lt; 3; ++i) {
+        std::cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    std::cout &lt;&lt; "\n";
+
+    std::string s = "niao";
+    s += ".js";
+    s.append("!");
+    std::cout &lt;&lt; s &lt;&lt; " 长度=" &lt;&lt; s.size() &lt;&lt; "\n";
+
+    std::vector&lt;int&gt; v = { 1, 2, 3 };
+    v.push_back(4);
+    for (int x : v) std::cout &lt;&lt; x &lt;&lt; " ";
+    std::cout &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+    <h2 id="sec-3">第三步：函数、引用与指针</h2>
+    <h3>函数与重载</h3>
+    <pre><code>#include &lt;iostream&gt;
+
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+
+void swapWrong(int a, int b) { int t = a; a = b; b = t; }
+void swapRight(int&amp; a, int&amp; b) { int t = a; a = b; b = t; }
+
+int main() {
+    std::cout &lt;&lt; add(1, 2) &lt;&lt; "\n";
+    std::cout &lt;&lt; add(1.5, 2.5) &lt;&lt; "\n";
+
+    int x = 1, y = 2;
+    swapWrong(x, y);
+    std::cout &lt;&lt; "传值后: " &lt;&lt; x &lt;&lt; "," &lt;&lt; y &lt;&lt; "\n";   // 1,2
+    swapRight(x, y);
+    std::cout &lt;&lt; "传引用后: " &lt;&lt; x &lt;&lt; "," &lt;&lt; y &lt;&lt; "\n"; // 2,1
+    return 0;
+}</code></pre>
+    <p>传值会复制一份，改不动原变量；传引用直接操作原对象，这就是上面两次结果不同的原因。</p>
+
+    <h3>指针与 nullptr</h3>
+    <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int value = 7;
+    int* p = &amp;value;
+    std::cout &lt;&lt; "地址内容: " &lt;&lt; *p &lt;&lt; "\n";
+
+    *p = 99;
+    std::cout &lt;&lt; "修改后: " &lt;&lt; value &lt;&lt; "\n";
+
+    int* empty = nullptr;
+    if (empty == nullptr) {
+        std::cout &lt;&lt; "空指针检查通过\n";
+    }
+
+    // 解引用空指针是未定义行为，下面这行千万别执行
+    // std::cout &lt;&lt; *empty;
+    return 0;
+}</code></pre>
+
+    <h3>const 与 const 引用</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+void print(const std::string&amp; s) {
+    std::cout &lt;&lt; s &lt;&lt; "\n";
+}
+
+int main() {
+    const int kMax = 100;
+    print("常量引用避免拷贝");
+    std::cout &lt;&lt; kMax &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+    <h2 id="sec-4">第四步：类、构造析构与 RAII</h2>
+    <p>RAII 是 C++ 最重要的资源管理思想：资源在构造函数里获取，在析构函数里释放，作用域结束自动回收，不怕提前 return 和抛异常。</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Buffer {
+public:
+    explicit Buffer(std::size_t n)
+        : size_(n), data_(new int[n]) {
+        std::cout &lt;&lt; "构造，分配 " &lt;&lt; size_ &lt;&lt; " 个 int\n";
+    }
+
+    ~Buffer() {
+        delete[] data_;
+        std::cout &lt;&lt; "析构，释放内存\n";
+    }
+
+    Buffer(const Buffer&amp;) = delete;            // 禁止拷贝，避免双重释放
+    Buffer&amp; operator=(const Buffer&amp;) = delete;
+
+    int&amp; at(std::size_t i) { return data_[i]; }
+    std::size_t size() const { return size_; }
+
+private:
+    std::size_t size_;
+    int* data_;
+};
+
+int main() {
+    {
+        Buffer b(4);
+        b.at(0) = 100;
+        std::cout &lt;&lt; "b[0] = " &lt;&lt; b.at(0) &lt;&lt; "\n";
+    }   // 离开作用域自动析构
+    std::cout &lt;&lt; "已离开作用域\n";
+    return 0;
+}</code></pre>
+    <p>预期输出依次为：构造、<code>b[0] = 100</code>、析构、已离开作用域。注意析构一定发生在作用域结束时，不用手动 delete。</p>
+
+    <h3>继承与虚函数</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;vector&gt;
+
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual double area() const = 0;
+    virtual const char* name() const = 0;
+};
+
+class Rect : public Shape {
+public:
+    Rect(double w, double h) : w_(w), h_(h) {}
+    double area() const override { return w_ * h_; }
+    const char* name() const override { return "矩形"; }
+private:
+    double w_, h_;
+};
+
+class Circle : public Shape {
+public:
+    explicit Circle(double r) : r_(r) {}
+    double area() const override { return 3.141592653589793 * r_ * r_; }
+    const char* name() const override { return "圆"; }
+private:
+    double r_;
+};
+
+int main() {
+    std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt; shapes;
+    shapes.push_back(std::make_unique&lt;Rect&gt;(3, 4));
+    shapes.push_back(std::make_unique&lt;Circle&gt;(1));
+
+    for (const auto&amp; s : shapes) {
+        std::cout &lt;&lt; s-&gt;name() &lt;&lt; " 面积 = " &lt;&lt; s-&gt;area() &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+    <p>基类析构函数必须是 <code>virtual</code>，否则通过基类指针删除派生对象时，派生部分的析构不会执行。</p>
+
+    <h2 id="sec-5">第五步：STL 容器与算法</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+
+int main() {
+    std::vector&lt;int&gt; v = { 5, 3, 9, 1, 7 };
+
+    std::sort(v.begin(), v.end());
+    std::cout &lt;&lt; "升序: ";
+    for (int x : v) std::cout &lt;&lt; x &lt;&lt; " ";
+    std::cout &lt;&lt; "\n";
+
+    std::sort(v.begin(), v.end(), std::greater&lt;int&gt;());
+    std::cout &lt;&lt; "降序: ";
+    for (int x : v) std::cout &lt;&lt; x &lt;&lt; " ";
+    std::cout &lt;&lt; "\n";
+
+    auto it = std::find(v.begin(), v.end(), 9);
+    if (it != v.end()) {
+        std::cout &lt;&lt; "找到 9，下标 " &lt;&lt; (it - v.begin()) &lt;&lt; "\n";
+    }
+
+    int sum = 0;
+    for (int x : v) sum += x;
+    std::cout &lt;&lt; "总和 = " &lt;&lt; sum &lt;&lt; "\n";
+
+    std::map&lt;std::string, int&gt; age;
+    age["niao"] = 3;
+    age["yuan"] = 5;
+    for (const auto&amp; kv : age) {
+        std::cout &lt;&lt; kv.first &lt;&lt; " -&gt; " &lt;&lt; kv.second &lt;&lt; "\n";
+    }
+
+    std::cout &lt;&lt; "count(9) = " &lt;&lt; std::count(v.begin(), v.end(), 9) &lt;&lt; "\n";
+    std::cout &lt;&lt; "max = " &lt;&lt; *std::max_element(v.begin(), v.end()) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+    <h3>容器选择对照</h3>
+    <ul>
+      <li><code>std::vector</code>：连续内存，随机访问快，尾部增删快，绝大多数场景首选</li>
+      <li><code>std::deque</code>：两端增删都快，按块存储</li>
+      <li><code>std::list</code>：中间插入删除快，不支持随机访问</li>
+      <li><code>std::map</code> / <code>std::set</code>：有序，查找 O(log n)</li>
+      <li><code>std::unordered_map</code> / <code>std::unordered_set</code>：无序，平均 O(1)</li>
+    </ul>
+
+    <h2 id="sec-6">第六步：现代特性（C++11 起）</h2>
+    <h3>auto、范围 for、结构化绑定</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;utility&gt;
+
+int main() {
+    std::vector&lt;std::pair&lt;std::string, int&gt;&gt; data = {
+        { "one", 1 }, { "two", 2 }
+    };
+    for (const auto&amp; [name, value] : data) {
+        std::cout &lt;&lt; name &lt;&lt; " = " &lt;&lt; value &lt;&lt; "\n";
+    }
+    return 0;
+}</code></pre>
+
+    <h3>智能指针</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+
+struct Node {
+    int value;
+    explicit Node(int v) : value(v) { std::cout &lt;&lt; "创建 " &lt;&lt; value &lt;&lt; "\n"; }
+    ~Node() { std::cout &lt;&lt; "销毁 " &lt;&lt; value &lt;&lt; "\n"; }
+};
+
+int main() {
+    auto a = std::make_unique&lt;Node&gt;(1);       // 独占所有权
+    std::cout &lt;&lt; "a-&gt;value = " &lt;&lt; a-&gt;value &lt;&lt; "\n";
+
+    auto b = std::make_shared&lt;Node&gt;(2);       // 共享所有权
+    std::cout &lt;&lt; "引用计数 = " &lt;&lt; b.use_count() &lt;&lt; "\n";
+    {
+        auto c = b;
+        std::cout &lt;&lt; "拷贝后计数 = " &lt;&lt; b.use_count() &lt;&lt; "\n";
+    }
+    std::cout &lt;&lt; "作用域结束计数 = " &lt;&lt; b.use_count() &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <p><code>unique_ptr</code> 不能拷贝只能移动；<code>shared_ptr</code> 靠引用计数，最后一个持有者销毁时才释放。</p>
+
+    <h3>lambda 表达式</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+
+int main() {
+    std::vector&lt;int&gt; v = { 1, 2, 3, 4, 5 };
+
+    int threshold = 3;
+    auto count = std::count_if(v.begin(), v.end(),
+        [threshold](int x) { return x &gt; threshold; });
+    std::cout &lt;&lt; "大于 " &lt;&lt; threshold &lt;&lt; " 的个数 = " &lt;&lt; count &lt;&lt; "\n";
+
+    int total = 0;
+    std::for_each(v.begin(), v.end(), [&amp;total](int x) { total += x; });
+    std::cout &lt;&lt; "总和 = " &lt;&lt; total &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <p><code>[threshold]</code> 按值捕获，<code>[&amp;total]</code> 按引用捕获。</p>
+
+    <h3>移动语义</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::string a = "hello world";
+    std::string b = std::move(a);   // 转移内部缓冲，a 变为有效但未指定状态
+    std::cout &lt;&lt; "b = " &lt;&lt; b &lt;&lt; "\n";
+
+    std::vector&lt;std::string&gt; v;
+    v.push_back(std::move(b));
+    std::cout &lt;&lt; "v[0] = " &lt;&lt; v[0] &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+
+    <h2 id="sec-7">第七步：异常与错误处理</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;string&gt;
+
+int parsePositive(int value, const std::string&amp; field) {
+    if (value &lt;= 0) {
+        throw std::invalid_argument("字段 " + field + " 必须为正数，实际为 " + std::to_string(value));
+    }
+    return value;
+}
+
+int main() {
+    int inputs[] = { 5, 0, 8, -2 };
+    for (int x : inputs) {
+        try {
+            int r = parsePositive(x, "memoryMB");
+            std::cout &lt;&lt; "通过: " &lt;&lt; r &lt;&lt; "\n";
+        } catch (const std::invalid_argument&amp; e) {
+            std::cout &lt;&lt; "捕获异常: " &lt;&lt; e.what() &lt;&lt; "\n";
+        }
+    }
+    return 0;
+}</code></pre>
+    <p>预期输出：5 通过、0 抛异常、8 通过、-2 抛异常。捕获时用 <code>const&amp;</code> 避免拷贝。</p>
+    <p><b>原则</b>：异常用于「不该发生但必须处理」的情况；返回值用于可预期的失败，比如查找不到元素。</p>
+
+    <h2 id="sec-8">第八步：文件与字符串处理</h2>
+    <pre><code>#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+int main() {
+    const std::string path = "niao_demo.txt";
+
+    // 写文件
+    {
+        std::ofstream out(path);
+        if (!out) {
+            std::cerr &lt;&lt; "无法打开文件写入\n";
+            return 1;
+        }
+        out &lt;&lt; "name,memory\n";
+        out &lt;&lt; "niao,2048\n";
+        out &lt;&lt; "yuan,4096\n";
+    }
+
+    // 读文件并解析
+    std::ifstream in(path);
+    if (!in) {
+        std::cerr &lt;&lt; "无法打开文件读取\n";
+        return 1;
+    }
+
+    std::string line;
+    bool header = true;
+    std::vector&lt;std::pair&lt;std::string, int&gt;&gt; rows;
+
+    while (std::getline(in, line)) {
+        if (header) { header = false; continue; }
+
+        std::istringstream iss(line);
+        std::string name, memText;
+        if (!std::getline(iss, name, ',')) continue;
+        if (!std::getline(iss, memText, ',')) continue;
+
+        try {
+            rows.emplace_back(name, std::stoi(memText));
+        } catch (const std::exception&amp;) {
+            std::cout &lt;&lt; "跳过无法解析的行: " &lt;&lt; line &lt;&lt; "\n";
+        }
+    }
+
+    int total = 0;
+    for (const auto&amp; [name, mem] : rows) {
+        std::cout &lt;&lt; name &lt;&lt; " 使用 " &lt;&lt; mem &lt;&lt; " MB\n";
+        total += mem;
+    }
+    std::cout &lt;&lt; "合计 " &lt;&lt; total &lt;&lt; " MB\n";
+    return 0;
+}</code></pre>
+    <p>预期输出两行配置与「合计 6144 MB」。<code>ofstream</code> 出了作用域自动关闭文件，这也是 RAII。</p>
+
+    <h2 id="sec-9">第九步：并发基础</h2>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+#include &lt;mutex&gt;
+#include &lt;atomic&gt;
+
+int main() {
+    std::atomic&lt;int&gt; counter{ 0 };
+    std::vector&lt;std::thread&gt; workers;
+
+    for (int i = 0; i &lt; 4; ++i) {
+        workers.emplace_back([&amp;counter, i]() {
+            for (int k = 0; k &lt; 1000; ++k) {
+                counter.fetch_add(1, std::memory_order_relaxed);
+            }
+            std::cout &lt;&lt; "线程 " &lt;&lt; i &lt;&lt; " 完成\n";
+        });
+    }
+
+    for (auto&amp; t : workers) t.join();
+    std::cout &lt;&lt; "计数 = " &lt;&lt; counter.load() &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <p>预期输出四行线程完成提示（顺序不固定）与「计数 = 4000」。用 <code>std::atomic</code> 才能保证多线程计数不丢更新；普通 <code>int</code> 的 <code>++</code> 不是原子操作。</p>
+    <p>编译时需要链接线程库：</p>
+    <pre><code>g++ -std=c++17 -O2 -pthread thread_demo.cpp -o thread_demo</code></pre>
+
+    <h3>互斥锁保护共享数据</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;thread&gt;
+#include &lt;mutex&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; data;
+    std::mutex mtx;
+
+    auto worker = [&amp;data, &amp;mtx](int base) {
+        for (int i = 0; i &lt; 10; ++i) {
+            std::lock_guard&lt;std::mutex&gt; lock(mtx);
+            data.push_back(base + i);
+        }
+    };
+
+    std::thread t1(worker, 0);
+    std::thread t2(worker, 100);
+    t1.join();
+    t2.join();
+
+    std::cout &lt;&lt; "size = " &lt;&lt; data.size() &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <p><code>lock_guard</code> 在构造时加锁、析构时解锁，即使中途抛异常也不会死锁。</p>
+
+    <h2 id="sec-10">第十步：项目实战 — niao.JS 启动逻辑的 C++ 实现</h2>
+    <p>这一章把你项目里 <code>niao-mc/</code> 的启动协调器用 C++ 重写一遍。三个文件与 JS 侧一一对应：</p>
+    <ul>
+      <li><code>cpp/niao_core.hpp</code> — 类型与接口声明</li>
+      <li><code>cpp/niao_core.cpp</code> — 实现（<code>buildPlan</code> / <code>validate</code> / <code>probe</code> / <code>launch</code>，与 <code>niao.js</code> 同名同职责）</li>
+      <li><code>cpp/niao_demo.cpp</code> — 六项断言的演示程序</li>
+    </ul>
+
+    <h3>头文件</h3>
+    <pre><code>#ifndef NIAO_CORE_HPP
+#define NIAO_CORE_HPP
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+namespace niao {
+
+enum class Mode { Web, Local, Offline };
+
+struct Config {
+    std::string instance   = "26";
+    std::string mcVersion  = "1.8.8";
+    int         memoryMB   = 2048;
+    std::string hostUrl    = "http://127.0.0.1:8791";
+};
+
+struct ProbeResult {
+    bool        ok = false;
+    std::string code;
+    std::string message;
+    std::vector&lt;std::string&gt; supported;
+};
+
+struct LaunchResult {
+    bool        ok = false;
+    Mode        mode = Mode::Offline;
+    std::string code;
+    std::string message;
+    std::string planId;
+    std::string target;
+    int         pid = 0;
+};
+
+struct LaunchPlan {
+    std::string format;
+    std::string id;
+    std::string name;
+    std::string mcVersion;
+    std::string mainClass;
+    std::string jar;
+    std::string instance;
+    int         memoryMB;
+};
+
+std::string modeName(Mode m);
+bool        parseMode(const std::string&amp; s, Mode&amp; out);
+bool        hasWebClient(const std::string&amp; mcVersion, std::vector&lt;std::string&gt;* supported);
+std::string webClientUrl(const std::string&amp; mcVersion);
+LaunchPlan  buildPlan(const Config&amp; cfg, Mode mode);
+ProbeResult validate(const LaunchPlan&amp; plan);
+ProbeResult probe(Mode mode, const Config&amp; cfg);
+LaunchResult launch(Mode mode, const Config&amp; cfg);
+void        printModeTable();
+std::string toJson(const LaunchPlan&amp; plan);
+
+} // namespace niao
+
+#endif // NIAO_CORE_HPP</code></pre>
+
+    <h3>核心实现片段</h3>
+    <pre><code>LaunchPlan buildPlan(const Config&amp; cfg, Mode mode) {
+    LaunchPlan p;
+    p.format    = "niao-launch-plan/1";
+    p.id        = "niao-" + cfg.mcVersion;
+    p.name      = "niao site " + cfg.mcVersion;
+    p.mcVersion = cfg.mcVersion;
+    p.mainClass = "net.minecraft.client.main.Main";
+    p.jar       = "versions/" + cfg.mcVersion + "/" + cfg.mcVersion + ".jar";
+    p.instance  = cfg.instance;
+    p.memoryMB  = cfg.memoryMB;
+    (void)mode;
+    return p;
+}
+
+ProbeResult validate(const LaunchPlan&amp; plan) {
+    ProbeResult r;
+    std::vector&lt;std::string&gt; errors;
+
+    if (plan.mcVersion.empty()) errors.push_back("missing mcVersion");
+    if (plan.memoryMB &lt; 512)    errors.push_back("memory must be at least 512MB");
+    if (plan.mainClass.empty()) errors.push_back("missing mainClass");
+    if (plan.instance.empty())  errors.push_back("missing instance");
+
+    r.ok = errors.empty();
+    if (r.ok) {
+        r.message = "plan ok";
+    } else {
+        r.code = "E_PLAN";
+        for (std::size_t i = 0; i &lt; errors.size(); ++i) {
+            if (i) r.message += " | ";
+            r.message += errors[i];
+        }
+    }
+    return r;
+}</code></pre>
+
+    <h3>完整源码</h3>
+    <p>完整可编译版本在项目目录中，可直接取用：</p>
+    <ul>
+      <li><a href="niao-mc/cpp/niao_core.hpp">cpp/niao_core.hpp</a> — 声明</li>
+      <li><a href="niao-mc/cpp/niao_core.cpp">cpp/niao_core.cpp</a> — 实现</li>
+      <li><a href="niao-mc/cpp/niao_demo.cpp">cpp/niao_demo.cpp</a> — 演示与断言</li>
+      <li><a href="niao-mc/build.bat">build.bat</a> / <a href="niao-mc/build.sh">build.sh</a> — 一键编译</li>
+    </ul>
+
+    <p>编译运行：</p>
+    <pre><code>cd niao-mc
+g++ -std=c++17 -O2 -Wall -Wextra -o niao_demo cpp/niao_core.cpp cpp/niao_demo.cpp
+./niao_demo</code></pre>
+
+    <p>预期输出（六项断言）：</p>
+    <pre><code>=== niao.JS launch logic : C++ reference ===
+
++----------+----------------------------+--------+------------------+
+| mode     | purpose                    | net    | entry file       |
++----------+----------------------------+--------+------------------+
+| web      | web client orchestration   | yes    | niao-web.js      |
+| local    | launch local instance      | local  | niao-local.js    |
+| offline  | validate + build plan      | no     | niao-offline.js  |
++----------+----------------------------+--------+------------------+
+
+[1] offline mode
+    result : PASS  plan generated
+    plan   : niao-1.20.1
+
+[2] web mode / 1.20.1
+    result : FAIL  code=E_NO_CLIENT  1.20.1 has no web client
+
+[3] web mode / 1.8.8
+    result : PASS  open web client
+    target : https://eaglercraft.playclassicgame.com/games/1.8.8/hicraft_1.8.8.html
+
+[4] local mode
+    result : PASS  request host to launch instance 26
+    target : http://127.0.0.1:8791/launch
+
+[5] memory too small must fail
+    result : PASS  memory must be at least 512MB
+
+[6] launch plan json
+{
+  "format": "niao-launch-plan/1",
+  "id": "niao-1.20.1",
+  "name": "niao site 1.20.1",
+  "mcVersion": "1.20.1",
+  "mainClass": "net.minecraft.client.main.Main",
+  "jar": "versions/1.20.1/1.20.1.jar",
+  "instance": "26",
+  "memoryMB": 2048
+}
+
+=== summary: ALL PASS ===</code></pre>
+    <p>进程退出码为 0 表示全部通过，非 0 表示有失败项。</p>
+
+    <h2 id="sec-11">第十一步：CMake 构建</h2>
+    <p><code>CMakeLists.txt</code>：</p>
+    <pre><code>cmake_minimum_required(VERSION 3.16)
+project(niao_demo LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(niao_demo
+    cpp/niao_core.cpp
+    cpp/niao_demo.cpp
+)
+
+if(MSVC)
+    target_compile_options(niao_demo PRIVATE /W4)
+else()
+    target_compile_options(niao_demo PRIVATE -Wall -Wextra -Wpedantic)
+endif()</code></pre>
+
+    <p>构建命令：</p>
+    <pre><code>cmake -S . -B build
+cmake --build build --config Release
+./build/niao_demo</code></pre>
+    <p>用 <code>cmake -S . -B build</code> 而不是进目录再 <code>cmake ..</code>，源码目录不会被构建产物污染。</p>
+
+    <h2 id="sec-12">第十二步：调试与常见坑</h2>
+    <h3>调试</h3>
+    <pre><code># 带调试符号、关优化编译
+g++ -std=c++17 -g -O0 main.cpp -o app
+
+# gdb 常用命令
+gdb ./app
+(gdb) break main
+(gdb) run
+(gdb) next
+(gdb) print variable
+(gdb) backtrace</code></pre>
+    <p>内存错误用 AddressSanitizer 定位，比肉眼找快得多：</p>
+    <pre><code>g++ -std=c++17 -g -fsanitize=address,undefined main.cpp -o app
+./app</code></pre>
+
+    <h3>常见坑</h3>
+    <ul>
+      <li><b>空悬引用/指针</b>：对象销毁后仍持有其地址。用智能指针或成员生命周期约束避免。</li>
+      <li><b>数组越界</b>：<code>v[i]</code> 不做检查，调试期用 <code>v.at(i)</code> 会抛异常。</li>
+      <li><b>异常安全</b>：手动 <code>new</code> 后中途抛异常会泄漏，用 RAII 容器代替裸指针。</li>
+      <li><b>拷贝 vs 移动</b>：大对象优先用 <code>const&amp;</code> 传参、<code>std::move</code> 转移，避免隐式深拷贝。</li>
+      <li><b>多线程乱序</b>：共享数据必须加锁或用 <code>std::atomic</code>，否则结果不可复现。</li>
+      <li><b>未初始化变量</b>：局部基本类型不会自动清零，声明时就给初值。</li>
+      <li><b>头文件重复包含</b>：一律写 include guard 或 <code>#pragma once</code>。</li>
+    </ul>
+
+    <h2 id="sec-13">第十三步：练习题与答案</h2>
+
+    <h3>练习 1：LRU 缓存</h3>
+    <p>实现容量为 N 的 LRU 缓存，<code>get</code> 与 <code>put</code> 均为 O(1)，容量满时淘汰最久未使用的键。</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;list&gt;
+#include &lt;unordered_map&gt;
+
+class LRUCache {
+public:
+    explicit LRUCache(int capacity) : cap_(capacity) {}
+
+    int get(int key) {
+        auto it = map_.find(key);
+        if (it == map_.end()) return -1;
+        order_.splice(order_.begin(), order_, it-&gt;second);
+        return it-&gt;second-&gt;second;
+    }
+
+    void put(int key, int value) {
+        auto it = map_.find(key);
+        if (it != map_.end()) {
+            it-&gt;second-&gt;second = value;
+            order_.splice(order_.begin(), order_, it-&gt;second);
+            return;
+        }
+        if (static_cast&lt;int&gt;(map_.size()) == cap_) {
+            map_.erase(order_.back().first);
+            order_.pop_back();
+        }
+        order_.emplace_front(key, value);
+        map_[key] = order_.begin();
+    }
+
+private:
+    int cap_;
+    std::list&lt;std::pair&lt;int, int&gt;&gt; order_;   // 头部最新，尾部最旧
+    std::unordered_map&lt;int, std::list&lt;std::pair&lt;int, int&gt;&gt;::iterator&gt; map_;
+};
+
+int main() {
+    LRUCache cache(2);
+    cache.put(1, 1);
+    cache.put(2, 2);
+    std::cout &lt;&lt; cache.get(1) &lt;&lt; "\n";   // 1
+    cache.put(3, 3);                        // 淘汰 2
+    std::cout &lt;&lt; cache.get(2) &lt;&lt; "\n";   // -1
+    std::cout &lt;&lt; cache.get(3) &lt;&lt; "\n";   // 3
+    return 0;
+}</code></pre>
+    <p>预期输出：<code>1</code>、<code>-1</code>、<code>3</code>。<code>splice</code> 把节点从链表中间移到头部，不涉及元素拷贝，所以是 O(1)。</p>
+
+    <h3>练习 2：并发求和</h3>
+    <p>把 1 到 N 切成若干段，多线程分别求和后合并。</p>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+
+long long sumRange(long long from, long long to) {
+    long long total = 0;
+    for (long long i = from; i &lt;= to; ++i) total += i;
+    return total;
+}
+
+int main() {
+    const long long N = 1000000;
+    const int threads = 4;
+    const long long chunk = N / threads;
+
+    std::vector&lt;long long&gt; partial(threads, 0);
+    std::vector&lt;std::thread&gt; pool;
+
+    for (int t = 0; t &lt; threads; ++t) {
+        long long from = static_cast&lt;long long&gt;(t) * chunk + 1;
+        long long to = (t == threads - 1) ? N : from + chunk - 1;
+        pool.emplace_back([&amp;partial, t, from, to]() {
+            partial[t] = sumRange(from, to);
+        });
+    }
+
+    for (auto&amp; th : pool) th.join();
+
+    long long total = std::accumulate(partial.begin(), partial.end(), 0LL);
+    std::cout &lt;&lt; "1.." &lt;&lt; N &lt;&lt; " = " &lt;&lt; total &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <p>预期输出 <code>1..1000000 = 500000500000</code>。每个线程写自己那格结果，天然无竞争，不需要加锁。编译要加 <code>-pthread</code>。</p>
+
+    <h3>练习 3：扩展 niao 的版本表</h3>
+    <p>在 <code>niao_core.cpp</code> 的 <code>WEB_TABLE</code> 中新增一个版本，并补一条断言验证它能被识别：</p>
+    <pre><code>const WebEntry WEB_TABLE[] = {
+    { "1.8.8",  "https://eaglercraft.playclassicgame.com/games/1.8.8/hicraft_1.8.8.html" },
+    { "1.5.2",  "https://eaglercraft.playclassicgame.com/games/1.5.2/hicraft_1.5.2.html" },
+    { "1.12.2", "https://eaglercraft.playclassicgame.com/games/1.12.2/hicraft_1.12.2.html" },
+    { "26.2",   "https://eaglercraft.playclassicgame.com/games/26.2/hicraft_26.2.html" },
+    { "26.3",   "https://eaglercraft.playclassicgame.com/games/26.3/hicraft_26.3.html" }
+};
+
+// 在 niao_demo.cpp 中补充
+{
+    niao::Config c = cfg;
+    c.mcVersion = "26.3";
+    niao::LaunchResult r = niao::launch(niao::Mode::Web, c);
+    if (!r.ok) { std::printf("26.3 should have a web client\n"); ++failed; }
+}</code></pre>
+
+  </main>
+<script src="script.js"></script>
+    <script src="nav-glider.js"></script>
+  </body>
+</html>

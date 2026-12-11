@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>游戏专区 - 鸟国网站</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="site-title"><a href="index.html">鸟国网站</a></h1>
+        <nav class="site-nav">
+          <a href="index.html">首页</a>
+          <a href="search.html">聚合搜索</a>
+          <a href="download.html">下载中心</a>
+          <a href="settings.html">设置</a>
+          <a href="features.html">功能分类</a>
+          <a href="downloads.html">软件下载</a>
+          <a href="tutorials.html">教程专区</a>
+          <a href="vm.html">虚拟机专区</a>
+          <a href="os.html">系统镜像专区</a>
+          <a href="games.html" class="active">游戏专区</a>
+          <a href="webgames.html">网页游戏</a>
+          <a href="github-games.html">开源游戏库</a>
+          <a href="official.html">官方跳转</a>
+          <a href="tasks.html" id="navTasks">任务</a>
+          <a href="user.html" id="navUser">用户</a>
+          <a href="#" id="navLogin">登录</a>
+          <a href="android.html">安卓专区</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="section" style="padding-bottom:0;">
+        <div class="container">
+          <div class="promo-banner">
+            <div class="promo-banner__body">
+              <strong>我的世界网页版已上线</strong>
+              <p>选版本、配置 Mod 启动器、管理模组，一条流程直接开玩；支持 1.8.8 / 1.5.2 / 26.2 / 26.3 浏览器直连。</p>
+            </div>
+            <div class="promo-banner__actions">
+              <a class="btn primary" href="minecraft-web.html">进入启动中心</a>
+              <a class="btn" href="mc-instances.html">实例管理</a>
+              <a class="btn" href="mod-search.html">Mod 搜索</a>
+              <a class="btn" href="arcade.html">20 款小游戏</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h3 id="sec-1">游戏平台</h3>
+          <div class="grid" id="gameGridPlatforms"><!-- 动态渲染区域 --></div>
+        </div>
+      </section>
+  <section class="section">
+    <div class="container">
+      <h3 id="sec-2">付费游戏</h3>
+      <div class="grid" id="gameGridPaid"><!-- 动态渲染区域 --></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h3 id="sec-3">射击</h3>
+      <div class="grid" id="gameGridShooter"><!-- 动态渲染区域 --></div>
+    </div>
+  </section>
+      <section class="section">
+        <div class="container">
+          <h3 id="sec-4">卡片</h3>
+          <div class="grid" id="gameGridCard"><!-- 动态渲染区域 --></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h3 id="sec-5">角色扮演</h3>
+          <div class="grid" id="gameGridRPG"><!-- 动态渲染区域 --></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h3 id="sec-6">沙盒类</h3>
+          <div class="grid" id="gameGridSandbox"><!-- 动态渲染区域 --></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h3 id="sec-7">小游戏</h3>
+          <p class="muted">20 款经典小游戏已全部搬到站内，支持单人模式与人机 / 同屏双人模式；<a href="arcade.html">进入小游戏大厅 →</a></p>
+          <div class="grid" id="gameGridMini"><!-- 动态渲染区域 --></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h3 id="sec-8">网页游戏 · 站内畅玩</h3>
+          <p class="muted">来自<a href="webgames.html">网页游戏栏目</a>的精选条目——已实测允许嵌入的浏览器直玩版本，点开即在站内播放器中运行，无需跳离本站。</p>
+          <div class="grid" id="webgamesGrid"><!-- 动态渲染区域 --></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="promo-banner">
+            <div class="promo-banner__body">
+              <strong>开源网页游戏库 · 39 款 GitHub 项目逐条实测</strong>
+              <p>益智、街机、战棋、模拟、放置与多人联机全覆盖。能嵌入的站内直接玩，不能嵌入的明确告诉你原因，并附仓库与运行方式。</p>
+            </div>
+            <div class="promo-banner__actions">
+              <a class="btn primary" href="github-games.html">进入开源游戏库</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container"><span>© 2025 鸟国网站 niaoguo.com</span></div></footer>
+    <!-- 静态模式：禁用后端 API，下载/安装不需要登录 -->
+    <script>
+      (function(){
+        window.Niao = window.Niao || {};
+        window.Niao.config = window.Niao.config || {};
+        window.Niao.config.static = true;
+        window.Niao.config.apiBase = 'http://localhost:5050';
+      })();
+    </script>
+    <script src="script.js"></script>
+    <script src="nav-glider.js"></script>
+  </body>
+</html>

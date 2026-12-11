@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鸟国网站 - 首页</title>
+    <meta name="description" content="鸟国网站：本地资源导航与教程门户，整合软件下载入口、系统镜像、虚拟机资源、游戏与学习内容。" />
+    <link rel="canonical" href="https://niao.netlify.app/" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="site-title"><a href="index.html">鸟国网站</a></h1>
+        <nav class="site-nav">
+          <a href="index.html" class="active">首页</a>
+          <a href="search.html">聚合搜索</a>
+          <a href="download.html">下载中心</a>
+          <a href="settings.html">设置</a>
+          <a href="features.html">功能分类</a>
+          <a href="downloads.html">软件下载</a>
+          <a href="tutorials.html">教程专区</a>
+          <a href="vm.html">虚拟机专区</a>
+          <a href="os.html">系统镜像专区</a>
+          <a href="games.html">游戏专区</a>
+          <a href="webgames.html">网页游戏</a>
+          <a href="github-games.html">开源游戏库</a>
+          <a href="official.html">官方跳转</a>
+          <a href="tasks.html" id="navTasks">任务</a>
+          <a href="user.html" id="navUser">用户</a>
+          <a href="#" id="navLogin">登录</a>
+          <a href="android.html">安卓专区</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 视觉横幅（Hero） -->
+    <section class="hero hero--split">
+      <div class="container" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div style="flex:1 1 360px;min-width:300px;">
+          <h2 id="sec-1">鸟国网站 · 本地资源导航与教程门户</h2>
+          <p class="hero__lead">专注于“可用、可达、易分享”：整合开发软件下载入口、系统镜像下载、虚拟机资源、游戏与学习教程，帮助你在本地网络环境下快速找到所需内容。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+            <span class="chip">本地化链接</span>
+            <span class="chip">教程与示例</span>
+            <span class="chip">系统镜像</span>
+            <span class="chip">虚拟机资源</span>
+            <span class="chip">免费游戏</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <a class="btn primary" href="search.html">聚合搜索</a>
+            <a class="btn" href="features.html">开始探索</a>
+            <a class="btn" href="downloads.html">软件下载</a>
+            <a class="btn" href="tutorials.html">查看教程</a>
+            <a class="btn" href="android.html">安卓专区</a>
+          </div>
+        </div>
+        <div style="flex:1 1 320px;text-align:right;min-width:280px;">
+          <img src="hero-dev.svg" alt="开发者横幅插图" style="max-width:420px;width:100%;height:auto;" />
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- 关于本站（扩展描述） -->
+      <section class="section">
+        <div class="container" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:2 1 420px;min-width:300px;">
+            <h3 id="sec-2">关于本站</h3>
+            <p>鸟国网站旨在为开发者、学习者与游戏玩家提供一个“一站式”本地资源导航。无论你是在搭建开发环境，还是查阅语言与框架教程，或是寻找系统镜像与虚拟机工具，我们都提供清晰、可靠、可直接访问的链接与说明。</p>
+            <p>本站的页面结构经过统一优化，教程模块提供从“理论到代码”的索引，示例代码与模块组织清晰；下载模块聚合官方与常用镜像入口；系统区覆盖主流 Linux 发行版与 Windows 官方下载；游戏区按类别整理免费游戏与平台入口。</p>
+            <ul>
+              <li>快速入口：顶部导航直达各功能页面</li>
+              <li>本地可达：面向局域网访问优化，方便分享</li>
+              <li>内容统一：教程页面结构与风格一致，易读易用</li>
+              <li>持续更新：根据你的需求持续扩展与优化</li>
+            </ul>
+          </div>
+          <div style="flex:1 1 320px;min-width:280px;">
+            <img src="illustration-code.svg" alt="代码插图" style="max-width:360px;width:100%;height:auto;margin-bottom:12px;" />
+            <img src="illustration-debug.svg" alt="调试插图" style="max-width:360px;width:100%;height:auto;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 快速入口（按钮组） -->
+      <section class="section section--soft quick-entry">
+        <div class="container">
+          <h3 id="sec-3">快速入口</h3>
+
+          <p class="muted">选择下方任意入口，立即到达对应功能页面。</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <a class="btn" href="features.html">功能分类</a>
+            <a class="btn" href="downloads.html">软件下载</a>
+            <a class="btn" href="tutorials.html">教程专区</a>
+            <a class="btn" href="cpp-book.html">C++ 完整教程</a>
+            <a class="btn" href="vm.html">虚拟机专区</a>
+            <a class="btn" href="os.html">系统镜像专区</a>
+            <a class="btn" href="games.html">游戏专区</a>
+            <a class="btn" href="arcade.html">小游戏大厅</a>
+            <a class="btn" href="webgames.html">网页游戏</a>
+            <a class="btn" href="github-games.html">开源游戏库</a>
+            <a class="btn" href="mc-online.html">网页版MC在线玩</a>
+            <a class="btn" href="minecraft-web.html">我的世界网页版</a>
+            <a class="btn" href="mc-instances.html">MC 实例管理</a>
+            <a class="btn" href="mod-search.html">Mod 搜索</a>
+            <a class="btn" href="official.html">官方跳转</a>
+            <a class="btn" href="android.html">安卓专区</a>
+            <a class="btn" href="search.html">聚合搜索</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>© 2025 鸟国网站 niaoguo.com</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="nav-glider.js"></script>
+  </body>
+  </html>
