@@ -618,7 +618,14 @@ strong, b { color: var(--text-strong); font-weight: 640; }
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
-.header-inner { padding: var(--sp-3) 0; gap: var(--sp-4); min-height: var(--header-h); justify-content: flex-start; }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--sp-3) 0;
+  gap: var(--sp-4);
+  min-height: var(--header-h);
+}
 .site-title {
   font-size: var(--fs-lg);
   font-weight: 700;
@@ -628,7 +635,21 @@ strong, b { color: var(--text-strong); font-weight: 640; }
 .site-title a { color: var(--text-strong); }
 .site-title a:hover { text-decoration: none; color: var(--primary); }
 
-.site-nav { gap: 2px; align-items: center; padding-bottom: 7px; flex: 1 1 auto; }
+.site-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  align-items: center;
+  padding-bottom: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  /* 桌面端不裁切：入口多时可换行，保证每一个导航项与右侧主题按钮都完整可见
+     （窄屏下的横向滚动由 K 段响应式规则另行接管） */
+  overflow: visible;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
 
 /* 主题切换：固定在顶栏右端，不参与导航项布局，避免各页导航起点漂移 */
 .nav-theme-toggle {
